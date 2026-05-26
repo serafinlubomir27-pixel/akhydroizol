@@ -6,6 +6,7 @@ import TrustBar from '@/components/sections/TrustBar'
 import ProblemSection from '@/components/sections/ProblemSection'
 import SolutionSection from '@/components/sections/SolutionSection'
 import ProcessSection from '@/components/sections/ProcessSection'
+import StatsSection from '@/components/sections/StatsSection'
 
 export default function Home() {
   return (
@@ -17,6 +18,7 @@ export default function Home() {
         <ProblemSection />
         <SolutionSection />
         <ProcessSection />
+        <StatsSection />
       </main>
       <Footer />
       <MobileStickyBar />
