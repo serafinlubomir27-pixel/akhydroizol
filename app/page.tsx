@@ -5,6 +5,7 @@ import Hero from '@/components/sections/Hero'
 import TrustBar from '@/components/sections/TrustBar'
 import ProblemSection from '@/components/sections/ProblemSection'
 import SolutionSection from '@/components/sections/SolutionSection'
+import BeforeAfter from '@/components/sections/BeforeAfter'
 import ProcessSection from '@/components/sections/ProcessSection'
 import StatsSection from '@/components/sections/StatsSection'
 import WhyUsSection from '@/components/sections/WhyUsSection'
@@ -19,6 +20,7 @@ export default function Home() {
         <TrustBar />
         <ProblemSection />
         <SolutionSection />
+        <BeforeAfter />
         <ProcessSection />
         <StatsSection />
         <WhyUsSection />
