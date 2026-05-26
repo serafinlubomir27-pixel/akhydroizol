@@ -1,13 +1,14 @@
 'use client'
 import { motion } from 'framer-motion'
+import HeroParallax from './HeroParallax'
 
 const TEL = '+421 900 000 000'
 
 export default function Hero() {
   return (
     <section className="relative min-h-screen flex items-end pb-20 overflow-hidden">
-      {/* Pozadie — gradient + grid */}
-      <div className="absolute inset-0 bg-gradient-to-br from-[#0a0f1e] via-[#1a2744] to-[#0a1220]" />
+      {/* Pozadie — GSAP parallax */}
+      <HeroParallax />
       <div
         className="absolute inset-0 opacity-40"
         style={{
