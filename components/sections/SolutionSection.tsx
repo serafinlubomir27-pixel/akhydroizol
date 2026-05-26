@@ -66,9 +66,6 @@ function DiagramCard() {
         )}
       </div>
 
-      <p className="text-[11px] text-white/40 text-center leading-relaxed font-[family-name:var(--font-inter)] mt-4">
-        Mechanický rez v murive → vloženie hydroizolačnej fólie → trvalá bariéra
-      </p>
     </div>
   )
 }
