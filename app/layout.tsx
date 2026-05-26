@@ -16,8 +16,22 @@ const inter = Inter({
 })
 
 export const metadata: Metadata = {
-  title: 'Podrezávanie domov Topoľčany & okolie | AK Hydroizol',
+  title: {
+    default: 'Podrezávanie domov Topoľčany & okolie | AK Hydroizol',
+    template: '%s | AK Hydroizol',
+  },
   description: 'Hydroizolácia základov existujúcich stavieb. 20 rokov skúseností, 10-ročná záruka. Bezplatná obhliadka do 24h. Topoľčany, Partizánske, Trenčín, Nitra.',
+  keywords: ['podrezávanie domov', 'hydroizolácia základov', 'podrezávanie Topoľčany', 'podrezávanie Partizánske', 'vlhké základy riešenie'],
+  openGraph: {
+    title: 'AK Hydroizol — Podrezávanie domov',
+    description: 'Hydroizolácia základov existujúcich stavieb. 20 rokov skúseností.',
+    url: 'https://akhydroizol.sk',
+    siteName: 'AK Hydroizol',
+    locale: 'sk_SK',
+    type: 'website',
+  },
+  alternates: { canonical: 'https://akhydroizol.sk' },
+  robots: { index: true, follow: true },
 }
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
