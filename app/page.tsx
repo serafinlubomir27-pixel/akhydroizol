@@ -1,6 +1,7 @@
 import NavBar from '@/components/layout/NavBar'
 import Footer from '@/components/layout/Footer'
 import MobileStickyBar from '@/components/layout/MobileStickyBar'
+import ChatWidget from '@/components/chatbot/ChatWidget'
 import Hero from '@/components/sections/Hero'
 import TrustBar from '@/components/sections/TrustBar'
 import ProblemSection from '@/components/sections/ProblemSection'
@@ -32,6 +33,7 @@ export default function Home() {
       </main>
       <Footer />
       <MobileStickyBar />
+      <ChatWidget />
     </>
   )
 }
