@@ -7,6 +7,8 @@ import ProblemSection from '@/components/sections/ProblemSection'
 import SolutionSection from '@/components/sections/SolutionSection'
 import ProcessSection from '@/components/sections/ProcessSection'
 import StatsSection from '@/components/sections/StatsSection'
+import WhyUsSection from '@/components/sections/WhyUsSection'
+import GallerySection from '@/components/sections/GallerySection'
 
 export default function Home() {
   return (
@@ -19,6 +21,8 @@ export default function Home() {
         <SolutionSection />
         <ProcessSection />
         <StatsSection />
+        <WhyUsSection />
+        <GallerySection />
       </main>
       <Footer />
       <MobileStickyBar />
