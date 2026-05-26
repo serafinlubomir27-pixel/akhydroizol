@@ -1,3 +1,7 @@
+'use client'
+import { motion, useInView } from 'framer-motion'
+import { useRef } from 'react'
+
 const STEPS = [
   { num: 1, icon: '📞', title: 'Bezplatná konzultácia', desc: 'Zavoláte alebo vyplníte formulár. Do 24 hodín sa ozveme a dohodneme obhliadku — zadarmo, bez záväzkov.', badge: 'Do 24h', color: 'blue' },
   { num: 2, icon: '📐', title: 'Obhliadka a meranie', desc: 'Prídem osobne, zmeriam rozsah vlhkosti a typ muriva. Dostanete konkrétnu cenovú ponuku priamo na mieste.', badge: 'Zadarmo', color: 'blue' },
@@ -12,6 +16,9 @@ const BADGE_STYLES: Record<string, string> = {
 }
 
 export default function ProcessSection() {
+  const ref = useRef<HTMLDivElement>(null)
+  const inView = useInView(ref, { once: true, margin: '-60px' })
+
   return (
     <section id="process" className="py-20 px-8 bg-[#060a14] relative overflow-hidden">
       <div
@@ -31,9 +38,16 @@ export default function ProcessSection() {
           <p className="text-[15px] text-white/45 font-[family-name:var(--font-inter)]">Od prvého kontaktu po hotovú prácu — jednoducho a transparentne</p>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-4 gap-6 md:gap-0">
+        <div ref={ref} className="grid grid-cols-1 md:grid-cols-4 gap-6 md:gap-0">
           {STEPS.map((step, i) => (
-            <div key={step.num} className="relative flex flex-col items-center text-center px-5">
+            <motion.div
+              key={step.num}
+              initial={{ opacity: 0, y: 30 }}
+              animate={inView ? { opacity: 1, y: 0 } : {}}
+              transition={{ duration: 0.5, delay: i * 0.15, ease: [0.22,1,0.36,1] }}
+              className="relative flex flex-col items-center text-center px-5"
+            >
+              {/* Connector */}
               {i < STEPS.length - 1 && (
                 <div className="hidden md:block absolute top-8 left-[60%] right-0 h-[2px] bg-gradient-to-r from-[#1A9AD6]/50 to-[#1A9AD6]/15 z-0" />
               )}
@@ -46,7 +60,7 @@ export default function ProcessSection() {
               <span className={`text-[10px] font-bold px-3 py-1 rounded-full ${BADGE_STYLES[step.color]} font-[family-name:var(--font-inter)]`}>
                 {step.badge}
               </span>
-            </div>
+            </motion.div>
           ))}
         </div>
 
