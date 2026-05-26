@@ -13,6 +13,7 @@ import WhyUsSection from '@/components/sections/WhyUsSection'
 import GallerySection from '@/components/sections/GallerySection'
 import FAQSection from '@/components/sections/FAQSection'
 import ContactSection from '@/components/sections/ContactSection'
+import SectionReveal from '@/components/ui/SectionReveal'
 
 export default function Home() {
   return (
@@ -20,16 +21,16 @@ export default function Home() {
       <NavBar />
       <main>
         <Hero />
-        <TrustBar />
-        <ProblemSection />
-        <SolutionSection />
-        <BeforeAfter />
-        <ProcessSection />
-        <StatsSection />
-        <WhyUsSection />
-        <GallerySection />
-        <FAQSection />
-        <ContactSection />
+        <SectionReveal><TrustBar /></SectionReveal>
+        <SectionReveal><ProblemSection /></SectionReveal>
+        <SectionReveal><SolutionSection /></SectionReveal>
+        <SectionReveal><BeforeAfter /></SectionReveal>
+        <SectionReveal><ProcessSection /></SectionReveal>
+        <SectionReveal><StatsSection /></SectionReveal>
+        <SectionReveal><WhyUsSection /></SectionReveal>
+        <SectionReveal><GallerySection /></SectionReveal>
+        <SectionReveal><FAQSection /></SectionReveal>
+        <SectionReveal><ContactSection /></SectionReveal>
       </main>
       <Footer />
       <MobileStickyBar />
