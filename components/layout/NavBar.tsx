@@ -66,14 +66,19 @@ export default function NavBar() {
         </div>
 
         {/* Mobile hamburger */}
-        <button className="md:hidden text-white" onClick={() => setOpen(!open)}>
+        <button
+          className="md:hidden text-white"
+          onClick={() => setOpen(!open)}
+          aria-label={open ? 'Zavrieť menu' : 'Otvoriť menu'}
+          aria-expanded={open}
+        >
           {open ? '✕' : '☰'}
         </button>
       </div>
 
       {/* Mobile menu */}
       {open && (
-        <div className="md:hidden bg-[#0d1626] border-t border-white/5 px-8 py-4 flex flex-col gap-4">
+        <nav aria-label="Mobilná navigácia" className="md:hidden bg-[#0d1626] border-t border-white/5 px-8 py-4 flex flex-col gap-4">
           {NAV_LINKS.map((l) => (
             <a key={l.href} href={l.href} onClick={() => setOpen(false)}
               className="text-white/70 text-[15px] font-[family-name:var(--font-inter)]">
@@ -83,7 +88,7 @@ export default function NavBar() {
           <a href={`tel:${TEL.replace(/\s/g, '')}`} className="text-[#F5A623] font-black text-xl">
             {TEL}
           </a>
-        </div>
+        </nav>
       )}
     </header>
   )
