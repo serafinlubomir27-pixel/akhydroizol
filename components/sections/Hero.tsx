@@ -1,3 +1,6 @@
+'use client'
+import { motion } from 'framer-motion'
+
 const TEL = '+421 900 000 000'
 
 export default function Hero() {
@@ -13,7 +16,6 @@ export default function Hero() {
           backgroundSize: '60px 60px',
         }}
       />
-      {/* Overlay */}
       <div className="absolute inset-0 bg-gradient-to-b from-[#060a14]/40 via-transparent to-[#060a14]/97" />
 
       {/* VIDEO PLACEHOLDER */}
@@ -29,53 +31,70 @@ export default function Hero() {
       {/* Accent line top */}
       <div className="absolute top-0 left-0 right-0 h-[3px] bg-gradient-to-r from-transparent via-[#1A9AD6] to-[#F5A623]" />
 
-      {/* Content */}
+      {/* Content — stagger animation */}
       <div className="relative z-10 max-w-6xl mx-auto px-8 w-full">
-        <div className="flex items-center gap-2 mb-5">
-          <div className="w-1.5 h-1.5 rounded-full bg-[#1A9AD6]" />
-          <span className="text-[11px] font-semibold text-[#1A9AD6] uppercase tracking-[2.5px] font-[family-name:var(--font-inter)]">
-            Hydroizolácia existujúcich stavieb · Topoľčany & okolie
-          </span>
-        </div>
-
-        <h1 className="text-[clamp(36px,5vw,64px)] font-black leading-[1.05] tracking-[-2px] text-white mb-5 max-w-3xl">
-          Váš dom má<br />
-          vlhké základy?<br />
-          <span className="text-[#F5A623]">Máme riešenie.</span>
-        </h1>
-
-        <p className="text-[16px] leading-relaxed text-white/60 font-[family-name:var(--font-inter)] mb-8 max-w-xl">
-          Podrezávanie je jediná trvalá metóda hydroizolácie existujúcich stavieb.
-          Bez búrania, bez dlhého čakania — s{' '}
-          <strong className="text-white/85">10-ročnou zárukou</strong>.
-        </p>
-
-        <div className="flex flex-wrap gap-3 mb-10">
-          <a href={`tel:${TEL.replace(/\s/g, '')}`}
-            className="bg-[#1A9AD6] text-white px-7 py-4 rounded-xl text-[15px] font-bold flex items-center gap-2">
-            📞 Zavolajte nám zadarmo
-          </a>
-          <a href="#process"
-            className="bg-white/6 border border-white/15 text-white/85 px-7 py-4 rounded-xl text-[15px] font-semibold">
-            Ako to funguje? →
-          </a>
-        </div>
-
-        <div className="flex flex-wrap gap-5">
+        <motion.div
+          initial="hidden"
+          animate="visible"
+          variants={{
+            visible: { transition: { staggerChildren: 0.12, delayChildren: 0.2 } },
+            hidden: {},
+          }}
+        >
           {[
-            { icon: '✅', val: '500+', label: 'domov' },
-            { icon: '🏅', val: '20 rokov', label: 'skúseností' },
-            { icon: '🛡️', val: '10r záruka', label: 'na prácu' },
-            { icon: '📍', val: 'Topoľčany', label: '· Partizánske · Trenčín' },
-          ].map((p) => (
-            <div key={p.val} className="flex items-center gap-2">
-              <span>{p.icon}</span>
-              <span className="text-[12px] text-white/50 font-[family-name:var(--font-inter)]">
-                <strong className="text-white/85">{p.val}</strong> {p.label}
+            // eyebrow
+            <div key="eyebrow" className="flex items-center gap-2 mb-5">
+              <div className="w-1.5 h-1.5 rounded-full bg-[#1A9AD6]" />
+              <span className="text-[11px] font-semibold text-[#1A9AD6] uppercase tracking-[2.5px] font-[family-name:var(--font-inter)]">
+                Hydroizolácia existujúcich stavieb · Topoľčany & okolie
               </span>
-            </div>
+            </div>,
+            // H1
+            <h1 key="h1" className="text-[clamp(36px,5vw,64px)] font-black leading-[1.05] tracking-[-2px] text-white mb-5 max-w-3xl">
+              Váš dom má<br />vlhké základy?<br /><span className="text-[#F5A623]">Máme riešenie.</span>
+            </h1>,
+            // subtext
+            <p key="sub" className="text-[16px] leading-relaxed text-white/60 font-[family-name:var(--font-inter)] mb-8 max-w-xl">
+              Podrezávanie je jediná trvalá metóda hydroizolácie existujúcich stavieb.
+              Bez búrania — s <strong className="text-white/85">10-ročnou zárukou</strong>.
+            </p>,
+            // CTAs
+            <div key="ctas" className="flex flex-wrap gap-3 mb-10">
+              <a href={`tel:${TEL.replace(/\s/g,'')}`} className="bg-[#1A9AD6] text-white px-7 py-4 rounded-xl text-[15px] font-bold flex items-center gap-2">
+                📞 Zavolajte nám zadarmo
+              </a>
+              <a href="#process" className="bg-white/6 border border-white/15 text-white/85 px-7 py-4 rounded-xl text-[15px] font-semibold">
+                Ako to funguje? →
+              </a>
+            </div>,
+            // trust pills
+            <div key="trust" className="flex flex-wrap gap-5">
+              {[
+                { icon: '✅', val: '500+', label: 'domov' },
+                { icon: '🏅', val: '20 rokov', label: 'skúseností' },
+                { icon: '🛡️', val: '10r záruka', label: 'na prácu' },
+                { icon: '📍', val: 'Topoľčany', label: '· Partizánske · Trenčín' },
+              ].map((p) => (
+                <div key={p.val} className="flex items-center gap-2">
+                  <span>{p.icon}</span>
+                  <span className="text-[12px] text-white/50 font-[family-name:var(--font-inter)]">
+                    <strong className="text-white/85">{p.val}</strong> {p.label}
+                  </span>
+                </div>
+              ))}
+            </div>,
+          ].map((el, i) => (
+            <motion.div
+              key={i}
+              variants={{
+                hidden: { opacity: 0, y: 24 },
+                visible: { opacity: 1, y: 0, transition: { duration: 0.6, ease: [0.22,1,0.36,1] } },
+              }}
+            >
+              {el}
+            </motion.div>
           ))}
-        </div>
+        </motion.div>
       </div>
 
       {/* Scroll indicator */}
