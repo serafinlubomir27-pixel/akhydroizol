@@ -1,6 +1,7 @@
 'use client'
 import { useState } from 'react'
 import { AnimatePresence, motion } from 'framer-motion'
+import { buildFAQPage } from '@/lib/jsonld'
 
 const FAQ_ITEMS = [
   {
@@ -47,9 +48,15 @@ const FAQ_ITEMS = [
 
 export default function FAQSection() {
   const [open, setOpen] = useState<number | null>(0)
+  const faqSchema = buildFAQPage(FAQ_ITEMS.map((f) => ({ q: f.q, a: f.a })))
 
   return (
-    <section id="faq" className="py-20 px-8 bg-gradient-to-b from-[#060a14] via-[#080e1c] to-[#060a14] relative overflow-hidden">
+    <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }}
+      />
+      <section id="faq" className="py-20 px-8 bg-gradient-to-b from-[#060a14] via-[#080e1c] to-[#060a14] relative overflow-hidden">
       <div className="absolute top-[-200px] right-[-200px] w-[600px] h-[600px] rounded-full bg-[#7c3aed]/6 blur-3xl pointer-events-none" />
 
       <div className="max-w-6xl mx-auto grid md:grid-cols-[300px_1fr] gap-16 relative z-10">
@@ -130,5 +137,6 @@ export default function FAQSection() {
         </div>
       </div>
     </section>
+    </>
   )
 }

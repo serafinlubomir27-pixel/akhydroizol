@@ -1,6 +1,7 @@
 import type { Metadata } from 'next'
 import { DM_Sans, Inter } from 'next/font/google'
 import './globals.css'
+import { buildLocalBusiness, buildHowTo, buildService } from '@/lib/jsonld'
 
 const dmSans = DM_Sans({
   subsets: ['latin'],
@@ -20,8 +21,19 @@ export const metadata: Metadata = {
 }
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
+  const schemas = [buildLocalBusiness(), buildHowTo(), buildService()]
+
   return (
     <html lang="sk" className={`${dmSans.variable} ${inter.variable}`}>
+      <head>
+        {schemas.map((schema, i) => (
+          <script
+            key={i}
+            type="application/ld+json"
+            dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }}
+          />
+        ))}
+      </head>
       <body>{children}</body>
     </html>
   )
