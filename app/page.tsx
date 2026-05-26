@@ -11,6 +11,7 @@ import StatsSection from '@/components/sections/StatsSection'
 import WhyUsSection from '@/components/sections/WhyUsSection'
 import GallerySection from '@/components/sections/GallerySection'
 import FAQSection from '@/components/sections/FAQSection'
+import ContactSection from '@/components/sections/ContactSection'
 
 export default function Home() {
   return (
@@ -27,6 +28,7 @@ export default function Home() {
         <WhyUsSection />
         <GallerySection />
         <FAQSection />
+        <ContactSection />
       </main>
       <Footer />
       <MobileStickyBar />
